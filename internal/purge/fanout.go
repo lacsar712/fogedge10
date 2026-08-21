@@ -11,5 +11,7 @@ func FanoutMark(targets []string, fn func(string) error) (done bool, err error) 
 			first = e
 		}
 	}
-	return true, first
+	// Any target failing must not mark the batch done: the completion flag
+	// must not fight a non-nil error status.
+	return first == nil, first
 }
